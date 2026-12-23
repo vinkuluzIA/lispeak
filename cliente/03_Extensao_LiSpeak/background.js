@@ -1,9 +1,9 @@
 // LiSpeak — Background Service Worker (Manifest V3 • Commercial v2.0)
 
-// Em produção (Chrome Web Store), preencha com a URL do seu backend (ex: 'https://lispeak-api.onrender.com')
-const DEFAULT_CLOUD_API_URL = '';
+// URL oficial de produção da Cloud API (Render + Azure AI Speech Neural)
+const DEFAULT_CLOUD_API_URL = 'https://lispeak-api.onrender.com';
 const LOCAL_NEURAL_URL = 'http://127.0.0.1:5055';
-const DEFAULT_CHECKOUT_URL = 'https://lispeak.app/#pricing';
+const DEFAULT_CHECKOUT_URL = 'https://lispeak-landing.vercel.app/#pricing';
 
 const DEFAULT_SETTINGS = {
   settingsVersion: 2,

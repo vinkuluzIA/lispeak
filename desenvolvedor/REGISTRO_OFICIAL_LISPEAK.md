@@ -12,7 +12,9 @@
 | Campo | Informação Confirmada |
 |---|---|
 | **Produto** | **LiSpeak — Dublador Neural para YouTube** (extensão para Google Chrome, Microsoft Edge, Brave e Opera que traduz e dubla vídeos do YouTube em tempo real para PT-BR e ES, EN, FR, DE, IT usando Vozes Neurais Humanas HD) |
-| **Versão Atual Confirmada** | **v2.1.0 Comercial (Blindada & UI Executiva)** |
+| **Versão Atual Confirmada** | **v2.1.0 Comercial — LIVE EM PRODUÇÃO** |
+| **Cloud API Oficial (Render + Azure)** | `https://lispeak-api.onrender.com` (`azure-official` verificado) |
+| **Landing Page & Legal (Vercel)** | `https://lispeak-landing.vercel.app` (`/privacy.html`, `/terms.html`) |
 | **Pasta Oficial** | `D:\3_LISPEAK` |
 | **Identidade Visual (Paleta Oficial)** | Preto Obsidiana (`#09090B`) e Dourado Metálico (`#D4AF37` / `#F5D061`) |
 | **Planos Confirmados** | • **Grátis:** 20 min/dia Neural HD (`18.000 chars/dia` no backend)<br>• **Pro Mensal:** R$ 19,90/mês (US$ 4,90/mês)<br>• **Pro Anual:** R$ 129,90/ano (Plano Fundador: R$ 97/ano no Pix)<br>• **Licenciamento:** Chave `LSPK-XXXX-XXXX-XXXX`, até 5 dispositivos, 7 dias de garantia |

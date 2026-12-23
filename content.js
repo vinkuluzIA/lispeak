@@ -540,7 +540,7 @@
                 neuralServerAvailable = false;
                 showToast(
                   'Seus 20 min de Voz Neural HD hoje acabaram — Clique para desbloquear Pro →',
-                  { url: res.checkoutUrl || 'https://lispeak.app/#pricing', durationMs: 7500 }
+                  { url: res.checkoutUrl || 'https://lispeak-landing.vercel.app/#pricing', durationMs: 7500 }
                 );
                 resolve(null);
                 return;
