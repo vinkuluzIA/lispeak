@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planos — LiSpeak Neural HD</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .pricing-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1020px; margin: 0 auto; }
+    .price-card.lifetime-highlight {
+      border: 2px solid #f5d061;
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.22), rgba(168, 124, 25, 0.06));
+      box-shadow: 0 0 42px rgba(212, 175, 55, 0.28);
+      transform: translateY(-4px);
+    }
+    .account-strip {
+      max-width: 1020px; margin: 0 auto 24px; padding: 12px 18px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 13.5px; color: #d4d4d8;
+    }
+    .plan-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: linear-gradient(135deg, #f8dc7a, #d4af37); color: #09090b; text-transform: uppercase;
+    }
+    .msg-banner {
+      max-width: 1020px; margin: 0 auto 20px; padding: 12px 16px; border-radius: 10px;
+      background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.45);
+      color: #fff7d6; font-size: 13.5px; display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="assets/logo.png" alt="LiSpeak" class="brand-logo" />
+        <span>LiSpeak</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Início</a>
+        <a href="/pricing" style="color:#f8dc7a;">Planos</a>
+        <a href="/login" id="navLoginLink" class="btn btn-sm btn-ghost">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:44px;">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:28px;">
+        <div class="pill">Liberação automática por e-mail via Kiwify • 7 dias de garantia</div>
+        <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px;">Escolha seu plano <span class="grad">LiSpeak</span></h1>
+        <p style="color:#a1a1aa;max-width:620px;margin:0 auto;font-size:15px;">
+          Comece grátis hoje mesmo. Ao assinar com o mesmo e-mail da sua conta, seu acesso é liberado automaticamente em segundos.
+        </p>
+      </div>
+
+      <div id="accountStrip" class="account-strip">
+        <span id="accountText">Visitante — faça login ou crie sua conta para vincular o pagamento automaticamente.</span>
+        <div>
+          <a href="/login?next=/pricing" id="accountAction" class="btn btn-sm btn-ghost">Entrar / Criar conta</a>
+          <button id="logoutBtn" type="button" class="btn btn-sm btn-ghost" style="display:none;">Sair</button>
+        </div>
+      </div>
+
+      <div id="msgBanner" class="msg-banner"></div>
+
+      <div class="pricing-3">
+        <!-- 1. STARTER (FREE) -->
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">R$ 0<small>/mês</small></div>
+          <p class="price-desc">Ideal para testar o LiSpeak e assistir vídeos curtos todos os dias.</p>
+          <ul>
+            <li>✓ 20 minutos/dia de Voz Neural HD</li>
+            <li>✓ Voz nativa do navegador ilimitada</li>
+            <li>✓ Audio Ducking automático</li>
+            <li>✓ Glossário Tech &amp; Finanças</li>
+            <li>✓ Atalho Alt + D no YouTube</li>
+          </ul>
+          <button type="button" class="btn btn-ghost btn-full" data-select-plan="free">Começar Grátis</button>
+        </div>
+
+        <!-- 2. PRO MENSAL -->
+        <div class="price-card">
+          <h3>PRO Mensal</h3>
+          <div class="price">R$ 19,90<small>/mês</small></div>
+          <p class="price-desc">Acesso recorrente flexível — cancele quando quiser, sem fidelidade.</p>
+          <ul>
+            <li>✓ <strong>Voz Neural HD ilimitada</strong> (Azure oficial)</li>
+            <li>✓ Antônio, Francisca, Thalita + 6 idiomas</li>
+            <li>✓ Pré-buffer zero pausas + sincronia 1.00x</li>
+            <li>✓ Até 5 dispositivos na sua conta</li>
+            <li>✓ Garantia incondicional de 7 dias</li>
+          </ul>
+          <button type="button" class="btn btn-ghost btn-full" data-select-plan="pro">Assinar PRO Mensal</button>
+        </div>
+
+        <!-- 3. MEMBRO FUNDADOR VITALÍCIO -->
+        <div class="price-card featured" id="founderCard">
+          <div class="popular-tag">MELHOR CUSTO-BENEFÍCIO • VITALÍCIO</div>
+          <h3>Membro Fundador</h3>
+          <div class="price">R$ 97<small>pagamento único</small></div>
+          <p class="price-desc">Pague uma única vez (equivale a menos de 5 meses do Pro) e nunca mais pague mensalidade.</p>
+          <ul>
+            <li>✓ <strong>Tudo do Plano PRO para sempre</strong></li>
+            <li>✓ Pagamento único via Pix ou Cartão (Kiwify)</li>
+            <li>✓ Acesso vitalício a futuras atualizações</li>
+            <li>✓ Até 5 dispositivos vinculados ao seu e-mail</li>
+            <li>✓ Garantia incondicional de 7 dias</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-full" data-select-plan="founder">Garantir Membro Fundador — R$ 97</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 LiSpeak. Todos os direitos reservados.</span>
+      <div class="footer-links">
+        <a href="/privacy.html">Política de Privacidade</a>
+        <a href="/terms.html">Termos de Uso</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = 'https://lispeak-api.onrender.com';
+    const params = new URLSearchParams(window.location.search);
+
+    // Captura código de afiliado ?ref= em cookie por 30 dias
+    const refParam = params.get('ref');
+    if (refParam) {
+      document.cookie = `lispeak_ref=${encodeURIComponent(refParam)}; path=/; max-age=${30 * 86400}; SameSite=Lax`;
+    }
+
+    // Destaque visual extra quando ?highlight=lifetime
+    if (params.get('highlight') === 'lifetime') {
+      document.getElementById('founderCard').classList.add('lifetime-highlight');
+    }
+
+    function getCookie(name) {
+      const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+
+    let currentUser = null;
+    const token = localStorage.getItem('lispeak_token') || '';
+
+    function showBanner(text) {
+      const el = document.getElementById('msgBanner');
+      el.textContent = text;
+      el.style.display = 'block';
+    }
+
+    async function loadSession() {
+      if (!token) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (data.ok && data.authenticated) {
+          currentUser = data;
+          const badge = data.plan === 'founder' ? 'FUNDADOR VITALÍCIO' : data.plan.toUpperCase();
+          document.getElementById('accountText').innerHTML =
+            `Conectado como <strong>${data.email}</strong> &nbsp;<span class="plan-pill">${badge}</span>`;
+          document.getElementById('accountAction').style.display = 'none';
+          document.getElementById('navLoginLink').textContent = data.email.split('@')[0];
+          document.getElementById('logoutBtn').style.display = 'inline-flex';
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('lispeak_token');
+      window.location.reload();
+    });
+
+    document.querySelectorAll('[data-select-plan]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const plan = btn.dataset.selectPlan;
+        if (!currentUser || !token) {
+          const next = plan === 'founder' ? '/pricing?highlight=lifetime' : '/pricing';
+          window.location.href = `/login?next=${encodeURIComponent(next)}`;
+          return;
+        }
+
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Processando...';
+        try {
+          const res = await fetch(`${API_BASE}/api/billing/checkout`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ plan, ref: getCookie('lispeak_ref') })
+          });
+          const data = await res.json();
+          if (data.checkoutUrl) {
+            window.location.href = data.checkoutUrl;
+            return;
+          }
+          if (data.ok && data.plan) {
+            showBanner(`Plano atualizado para ${data.plan.toUpperCase()} com sucesso${data.sandbox ? ' (Modo Sandbox/Owner)' : ''}!`);
+            await loadSession();
+          } else {
+            showBanner('Não foi possível iniciar o checkout. Tente novamente.');
+          }
+        } catch (_) {
+          showBanner('Erro de conexão com a API. Tente novamente em instantes.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      });
+    });
+
+    loadSession();
+  </script>
+</body>
+</html>

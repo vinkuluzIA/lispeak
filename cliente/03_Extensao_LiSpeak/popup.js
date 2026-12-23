@@ -52,6 +52,9 @@ const els = {
   licenseDrawer: document.getElementById('licenseDrawer'),
   licenseInput: document.getElementById('licenseInput'),
   activateLicenseBtn: document.getElementById('activateLicenseBtn'),
+  emailLoginInput: document.getElementById('emailLoginInput'),
+  passLoginInput: document.getElementById('passLoginInput'),
+  loginAccountBtn: document.getElementById('loginAccountBtn'),
   licenseFeedback: document.getElementById('licenseFeedback')
 };
 
@@ -394,11 +397,11 @@ function renderAccountInfo(acc) {
     els.upgradeBtn.href = acc.checkoutUrl;
   }
 
-  if (acc.plan === 'pro') {
-    els.planBadge.textContent = 'PRO';
+  if (acc.plan === 'founder' || acc.plan === 'pro') {
+    els.planBadge.textContent = acc.plan === 'founder' ? 'FUNDADOR' : 'PRO';
     els.planBadge.classList.add('pro');
     const devs = acc.activationsCount ? ` • ${acc.activationsCount}/${acc.maxDevices || 5} disp.` : '';
-    els.planMeta.textContent = `Voz Neural ilimitada${devs}`;
+    els.planMeta.textContent = acc.plan === 'founder' ? 'Vitalício ilimitado' : `Voz Neural ilimitada${devs}`;
     els.upgradeBtn.style.display = 'none';
     els.quotaWrap.style.display = 'none';
   } else if (acc.mode === 'local') {
@@ -425,6 +428,27 @@ if (els.licenseToggleBtn) {
   els.licenseToggleBtn.addEventListener('click', () => {
     const visible = els.licenseDrawer.style.display !== 'none';
     els.licenseDrawer.style.display = visible ? 'none' : 'flex';
+  });
+}
+
+if (els.loginAccountBtn) {
+  els.loginAccountBtn.addEventListener('click', () => {
+    const email = (els.emailLoginInput?.value || '').trim();
+    const password = els.passLoginInput?.value || '';
+    if (!email || password.length < 6) {
+      els.licenseFeedback.textContent = 'Informe e-mail e senha (mín. 6 caracteres).';
+      return;
+    }
+    els.loginAccountBtn.disabled = true;
+    chrome.runtime.sendMessage({ type: 'LOGIN_ACCOUNT', email, password }, (res) => {
+      els.loginAccountBtn.disabled = false;
+      if (res && res.ok) {
+        els.licenseFeedback.textContent = `Conectado (${(res.plan || 'free').toUpperCase()})!`;
+        chrome.runtime.sendMessage({ type: 'GET_ACCOUNT_INFO' }, renderAccountInfo);
+      } else {
+        els.licenseFeedback.textContent = 'E-mail ou senha inválidos. Crie conta em lispeak-landing.vercel.app/login';
+      }
+    });
   });
 }
 

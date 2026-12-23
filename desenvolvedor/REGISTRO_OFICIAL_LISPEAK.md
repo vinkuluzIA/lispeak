@@ -12,12 +12,13 @@
 | Campo | Informação Confirmada |
 |---|---|
 | **Produto** | **LiSpeak — Dublador Neural para YouTube** (extensão para Google Chrome, Microsoft Edge, Brave e Opera que traduz e dubla vídeos do YouTube em tempo real para PT-BR e ES, EN, FR, DE, IT usando Vozes Neurais Humanas HD) |
-| **Versão Atual Confirmada** | **v2.1.0 Comercial — LIVE EM PRODUÇÃO** |
-| **Cloud API Oficial (Render + Azure)** | `https://lispeak-api.onrender.com` (`azure-official` verificado) |
-| **Landing Page & Legal (Vercel)** | `https://lispeak-landing.vercel.app` (`/privacy.html`, `/terms.html`) |
+| **Versão Atual Confirmada** | **v2.2.0 Comercial — Billing Kiwify + SQLite + Paywall (`free`/`pro`/`founder`)** |
+| **Cloud API Oficial (Render + Azure)** | `https://lispeak-api.onrender.com` (`azure-official` + SQLite `users`/`paid_emails`/`funnel_events` + Kiwify Webhook) |
+| **Landing Page & Legal (Vercel)** | `https://lispeak-landing.vercel.app` (`/pricing`, `/login`, `/privacy.html`, `/terms.html`) |
+| **Microsoft Edge Add-ons Store** | **Submetido (`In review` — v2.1.0)** • Store ID: `0RDCKC192PMT` • CRX ID: `heaonfehggkbpapgpeiffkinnemhcgdi` • Product ID: `b1e306d4-3e68-4c03-9dcd-f557a7d8f594` |
 | **Pasta Oficial** | `D:\3_LISPEAK` |
 | **Identidade Visual (Paleta Oficial)** | Preto Obsidiana (`#09090B`) e Dourado Metálico (`#D4AF37` / `#F5D061`) |
-| **Planos Confirmados** | • **Grátis:** 20 min/dia Neural HD (`18.000 chars/dia` no backend)<br>• **Pro Mensal:** R$ 19,90/mês (US$ 4,90/mês)<br>• **Pro Anual:** R$ 129,90/ano (Plano Fundador: R$ 97/ano no Pix)<br>• **Licenciamento:** Chave `LSPK-XXXX-XXXX-XXXX`, até 5 dispositivos, 7 dias de garantia |
+| **Planos Confirmados** | • **Starter (`free`):** 20 min/dia Neural HD (`18.000 chars/dia` no backend)<br>• **Pro Mensal (`pro`):** R$ 19,90/mês (recorrente Kiwify)<br>• **Membro Fundador Vitalício (`founder`):** R$ 97,00 pagamento único (Kiwify)<br>• **Ativação:** Liberação automática por e-mail (`paid_emails` + login na extensão/site) + compatibilidade retroativa com chave `LSPK-XXXX-XXXX-XXXX`, 7 dias de garantia |
 | **Canais Previstos** | Chrome Web Store, Hotmart (com afiliados), Mercado Livre, Site próprio, WhatsApp, TikTok, Reels, Shorts e LinkedIn |
 
 ### Organograma Empresarial (7 Agentes), Cadeia de Comando e Regras de Governança
@@ -77,6 +78,16 @@
   - *Frente 1 (Segurança & Go-Live):* `backend/server.mjs` blindado com fail-closed em webhooks (`503 WEBHOOK_NOT_CONFIGURED` validado) e segredos de produção, anti-spoofing de cota (`clientId + ipHash`), endpoint `GET /v1/admin/backup` validado; `landing/privacy.html` atualizado com LGPD e subprocessadores; `build_store_zip.ps1` restringe `host_permissions` no pacote da loja.
   - *Frente 2 (Produto & UI Luxo):* Modo **Glossário Tech & Finanças** implementado em `background.js`; popup v2.1 em **2 abas (`Dublagem` / `Estúdio`)** sem scroll com ícones SVG metálicos e sliders de estúdio customizados; máscara automática `LSPK-XXXX-XXXX-XXXX`; `content.css` em grafite neutro + filete dourado; toast clicável ao zerar 20 min grátis.
   - *Frente 3 (Vitrine & Conversão):* `landing/index.html` sem emojis nativos + **Simulador Auditivo "Ouça em 1 Clique"** (`demo_en.mp3` vs `demo_pt.mp3`); **4 screenshots `1280×800`** da Chrome Web Store em `store_assets/cws_01..04`; **3 Playlists de Cursos Impossíveis em PT-BR** em `D:\#Company V8\ANUNCIOS\PLAYLISTS_CURSOS_IMPOSSIVEIS_PTBR.md`.
+
+- **2026-12-23 — Arquitetura de Pagamentos, Liberação Automática e Paywall (v2.2.0 — Padrão Vinkuluz LibrAI) — Validada 12/12 em QA:**
+  - *Banco SQLite Idempotente (`backend/db.mjs` via `node:sqlite`):* tabelas `users` (`plan`, `plan_updated_at`), `paid_emails` (`email PRIMARY KEY`, `plan`, `updated_at`) e `funnel_events` (`purchase_confirmed` server-side).
+  - *Autenticação & Liberação Automática (`backend/server.mjs`):* `/api/auth/register`, `/api/auth/login`, `/api/auth/me` com consulta automática em `paid_emails` e `isOwnerEmail(email)` via `OWNER_EMAILS`.
+  - *Checkout & Webhook Universal Kiwify:* `GET/POST /api/billing/checkout` (Modo Sandbox/Owner vs URL Kiwify com `?email=` e `&ref=`) e `POST /api/billing/webhook` (validação `?secret=` ou `x-webhook-secret`, extração tolerante de e-mail, detecção `founder`/`pro`, revogação para `free` em reembolso/chargeback/cancelamento, persistência em 2 passos `paid_emails` + `users`).
+  - *Landing & Paywall:* `/pricing` (`landing/pricing.html`), `/login` (`landing/login.html`) e `ProGate` (`landing/pro-gate.js`) com preview borrado, comparação matemática e degustação controlada (`trialKey`, `freeLimit`, `periodDays`).
+  - *Extensão v2.2.0:* login por e-mail/senha na gaveta do popup (`popup.html`, `popup.js`, `background.js`), badge `FUNDADOR`/`PRO`, mantendo compatibilidade retroativa com chaves `LSPK-XXXX`.
+  - *Validação E2E:* 12/12 asserções aprovadas (`401` secret inválido, `200` Kiwify `founder`/`pro`, auto-unlock via `paid_emails` no cadastro, checkout com `?email=` e `&ref=`, reembolso -> `free`, `OWNER_EMAILS` Sandbox, e telemetria `purchase_confirmed`).
+
+- **2026-12-23 — Pacote de Mídia Modelo 2 ("Split-Wave Cinema" • Elon Musk + UI v2.1):** gerados a partir de `Gravando 2026-12-23 161617.mp4` e distribuídos em `D:\3_LISPEAK\Marketing` e `D:\#Company V8\ANUNCIOS`: 8 novas artes (`1080×1350`, `1080×1920`, `1280×720`, `1200×1200`, `1200×628`) + 3 novos vídeos editados (`MODELO2_ELON_ANTES_DEPOIS_9x16.mp4`, `MODELO2_ESTUDIO_GLOSSARIO_9x16.mp4`, `MODELO2_ELON_YOUTUBE_SITE_1920x1080.mp4`).
 
 ### ✅ APROVADAS
 | Data | Origem | Ideia | Motivo/Veredito |

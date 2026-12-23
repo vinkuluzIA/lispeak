@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "LiSpeak — Dublador Neural para YouTube",
+  "name": "LiSpeak - Dublador Neural para YouTube",
   "short_name": "LiSpeak",
-  "version": "2.1.0",
-  "description": "Dublagem neural gratuita e fluida para vídeos do YouTube com vozes humanas, audio ducking contínuo, fusão de frases e sincronia dinâmica.",
+  "version": "2.2.0",
+  "description": "Duble qualquer vídeo do YouTube em tempo real com vozes neurais humanas, sincronia 1.00x e audio ducking.",
   "permissions": [
     "storage",
     "activeTab"

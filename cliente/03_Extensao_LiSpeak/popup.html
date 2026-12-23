@@ -47,8 +47,8 @@
             <span class="plan-meta" id="planMeta">Neural HD ativo</span>
           </div>
           <div class="plan-actions">
-            <button id="licenseToggleBtn" class="link-btn" type="button">Chave Pro</button>
-            <a id="upgradeBtn" class="upgrade-btn" href="https://lispeak-landing.vercel.app/#pricing" target="_blank" rel="noopener">Upgrade</a>
+            <button id="licenseToggleBtn" class="link-btn" type="button">Entrar / Chave</button>
+            <a id="upgradeBtn" class="upgrade-btn" href="https://lispeak-landing.vercel.app/pricing?highlight=lifetime" target="_blank" rel="noopener">Upgrade</a>
           </div>
         </div>
         <div class="quota-wrap" id="quotaWrap" style="display:none;">
@@ -56,10 +56,17 @@
         </div>
         <div class="license-drawer" id="licenseDrawer" style="display:none;">
           <div class="license-row">
-            <input id="licenseInput" type="text" placeholder="LSPK-XXXX-XXXX-XXXX" maxlength="19" autocomplete="off" spellcheck="false" />
+            <input id="emailLoginInput" type="email" placeholder="E-mail da compra Kiwify" style="text-transform:none;font-family:inherit;" />
+          </div>
+          <div class="license-row">
+            <input id="passLoginInput" type="password" placeholder="Senha (mín. 6)" style="text-transform:none;font-family:inherit;" />
+            <button id="loginAccountBtn" class="mini-btn" type="button">Entrar</button>
+          </div>
+          <div class="license-row">
+            <input id="licenseInput" type="text" placeholder="Ou chave LSPK-XXXX-XXXX-XXXX" maxlength="19" autocomplete="off" spellcheck="false" />
             <button id="activateLicenseBtn" class="mini-btn" type="button">Ativar</button>
           </div>
-          <span class="hint" id="licenseFeedback">Cole a chave recebida por e-mail para liberar até 5 dispositivos.</span>
+          <span class="hint" id="licenseFeedback">Entre com o e-mail usado na Kiwify ou cole sua chave Pro.</span>
         </div>
       </section>
 
@@ -179,7 +186,7 @@
 
     <footer class="footer">
       <span>LiSpeak • Dublagem Neural</span>
-      <span>v2.1</span>
+      <span>v2.2</span>
     </footer>
   </div>
   <script src="popup.js"></script>

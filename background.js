@@ -3,7 +3,7 @@
 // URL oficial de produção da Cloud API (Render + Azure AI Speech Neural)
 const DEFAULT_CLOUD_API_URL = 'https://lispeak-api.onrender.com';
 const LOCAL_NEURAL_URL = 'http://127.0.0.1:5055';
-const DEFAULT_CHECKOUT_URL = 'https://lispeak-landing.vercel.app/#pricing';
+const DEFAULT_CHECKOUT_URL = 'https://lispeak-landing.vercel.app/pricing?highlight=lifetime';
 
 const DEFAULT_SETTINGS = {
   settingsVersion: 2,
@@ -218,6 +218,35 @@ async function getAccountInfo() {
   };
 }
 
+async function loginOrRegisterAccount(mode, email, password) {
+  const state = await getClientAuthState();
+  if (!state.cloudApiUrl) return { ok: false, error: 'CLOUD_NOT_CONFIGURED' };
+  const endpoint = mode === 'register' ? '/api/auth/register' : '/api/auth/login';
+  try {
+    const res = await fetchWithTimeout(
+      `${state.cloudApiUrl}${endpoint}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-LiSpeak-Client': state.clientId },
+        body: JSON.stringify({ email, password })
+      },
+      8000
+    );
+    const data = await res.json();
+    if (res.ok && data.ok && data.token) {
+      await chrome.storage.local.set({
+        authToken: data.token,
+        userEmail: data.user?.email || email,
+        plan: data.user?.plan || 'free'
+      });
+      return { ok: true, plan: data.user?.plan || 'free', email: data.user?.email || email };
+    }
+    return { ok: false, error: data.error || `HTTP_${res.status}` };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  }
+}
+
 async function activateLicense(licenseKey, email = '') {
   const state = await getClientAuthState();
   const cleanKey = String(licenseKey || '').trim().toUpperCase();
@@ -320,8 +349,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === 'LOGIN_ACCOUNT' || message.type === 'REGISTER_ACCOUNT') {
+    const mode = message.type === 'REGISTER_ACCOUNT' ? 'register' : 'login';
+    loginOrRegisterAccount(mode, message.email, message.password).then((res) => sendResponse(res));
+    return true;
+  }
+
   if (message.type === 'LOGOUT_LICENSE') {
-    chrome.storage.local.remove(['authToken', 'licenseKey', 'plan']).then(() => {
+    chrome.storage.local.remove(['authToken', 'licenseKey', 'userEmail', 'plan']).then(() => {
       sendResponse({ ok: true });
     });
     return true;

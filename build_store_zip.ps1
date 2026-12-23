@@ -41,7 +41,8 @@ if ($cloudUrl -and $cloudUrl.StartsWith("https://")) {
     "https://translate.googleapis.com/*",
     $exactHost
   )
-  $manifest | ConvertTo-Json -Depth 10 | Set-Content -Path $manifestPath -Encoding UTF8
+  $jsonOut = $manifest | ConvertTo-Json -Depth 10
+  [System.IO.File]::WriteAllText($manifestPath, $jsonOut, (New-Object System.Text.UTF8Encoding $false))
   Write-Output "MANIFEST_HARDENED: host_permissions restrito a $exactHost"
 } else {
   Write-Warning "ATENCAO: DEFAULT_CLOUD_API_URL ainda esta vazio em background.js. Antes de enviar para a Chrome Web Store, preencha com a URL HTTPS oficial do seu backend e rode este script novamente."
