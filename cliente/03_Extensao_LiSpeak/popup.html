@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiSpeak — Dublador Neural</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="LiSpeak" class="brand-icon" />
+        <div>
+          <h1>LiSpeak</h1>
+          <span class="subtitle">Dublador Neural para YouTube</span>
+        </div>
+      </div>
+      <span class="shortcut-badge" title="Atalho no YouTube">Alt + D</span>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabBtnDub" data-tab="dub" type="button" role="tab" aria-selected="true">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <span>Dublagem</span>
+      </button>
+      <button class="tab-btn" id="tabBtnStudio" data-tab="studio" type="button" role="tab" aria-selected="false">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+        <span>Estúdio</span>
+      </button>
+    </nav>
+
+    <!-- ABA 1: DUBLAGEM (Ação principal sem rolagem) -->
+    <div class="tab-panel active" id="panelDub">
+      <section class="hero-card">
+        <button id="toggleBtn" class="primary-btn" disabled>
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span id="toggleBtnText">Verificando aba...</span>
+        </button>
+        <div id="statusLine" class="status-line">Abra um vídeo no YouTube para dublar.</div>
+      </section>
+
+      <section class="plan-card" id="planCard">
+        <div class="plan-top">
+          <div class="plan-info">
+            <span class="plan-badge" id="planBadge">LOCAL HD</span>
+            <span class="plan-meta" id="planMeta">Neural HD ativo</span>
+          </div>
+          <div class="plan-actions">
+            <button id="licenseToggleBtn" class="link-btn" type="button">Chave Pro</button>
+            <a id="upgradeBtn" class="upgrade-btn" href="https://lispeak.app/#pricing" target="_blank" rel="noopener">Upgrade</a>
+          </div>
+        </div>
+        <div class="quota-wrap" id="quotaWrap" style="display:none;">
+          <div class="quota-bar"><div class="quota-fill" id="quotaFill" style="width:100%"></div></div>
+        </div>
+        <div class="license-drawer" id="licenseDrawer" style="display:none;">
+          <div class="license-row">
+            <input id="licenseInput" type="text" placeholder="LSPK-XXXX-XXXX-XXXX" maxlength="19" autocomplete="off" spellcheck="false" />
+            <button id="activateLicenseBtn" class="mini-btn" type="button">Ativar</button>
+          </div>
+          <span class="hint" id="licenseFeedback">Cole a chave recebida por e-mail para liberar até 5 dispositivos.</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="field-row">
+          <label for="targetLang">Idioma da dublagem</label>
+          <select id="targetLang">
+            <option value="pt">Português (Brasil)</option>
+            <option value="es">Espanhol</option>
+            <option value="en">Inglês</option>
+            <option value="fr">Francês</option>
+            <option value="de">Alemão</option>
+            <option value="it">Italiano</option>
+          </select>
+        </div>
+
+        <div class="field-col">
+          <div class="label-with-action">
+            <label for="voiceSelect">Voz de narração</label>
+            <button id="testVoiceBtn" class="mini-btn" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span>Testar voz</span>
+            </button>
+          </div>
+          <select id="voiceSelect">
+            <option value="neural:pt-BR-AntonioNeural">Antônio Neural HD (PT-BR • Masculina)</option>
+          </select>
+          <p class="hint" id="voiceHint">Verificando motor de voz neural...</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABA 2: ESTÚDIO (Sliders & Ajustes Avançados) -->
+    <div class="tab-panel" id="panelStudio">
+      <section class="section sliders">
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="rateRange">Velocidade base</label>
+            <span id="rateVal" class="val-pill">1.00x</span>
+          </div>
+          <input id="rateRange" type="range" min="0.75" max="1.50" step="0.05" value="1.00" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="duckingRange">Volume original ao falar (Ducking)</label>
+            <span id="duckingVal" class="val-pill">6%</span>
+          </div>
+          <input id="duckingRange" type="range" min="0" max="40" step="2" value="6" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="voiceVolRange">Volume da dublagem</label>
+            <span id="voiceVolVal" class="val-pill">100%</span>
+          </div>
+          <input id="voiceVolRange" type="range" min="30" max="100" step="5" value="100" />
+        </div>
+      </section>
+
+      <section class="section toggles">
+        <label class="toggle-row">
+          <div>
+            <span class="toggle-title">Glossário Tech &amp; Finanças</span>
+            <span class="toggle-desc">Protege termos como deploy, token, pull request e hedge</span>
+          </div>
+          <input id="glossaryEnabled" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <span class="toggle-title">Audio Ducking Contínuo</span>
+            <span class="toggle-desc">Abaixa o som original só durante a fala</span>
+          </div>
+          <input id="duckingEnabled" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <span class="toggle-title">Sincronia Dinâmica (Auto-Sync)</span>
+            <span class="toggle-desc">Acompanha a duração real do falante</span>
+          </div>
+          <input id="autoSyncSpeed" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <span class="toggle-title">Fusão Inteligente de Frases</span>
+            <span class="toggle-desc">Une trechos curtos para entonação natural</span>
+          </div>
+          <input id="mergeSentences" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <span class="toggle-title">Janela de legenda no vídeo</span>
+            <span class="toggle-desc">Opcional — desligada por padrão (vídeo limpo)</span>
+          </div>
+          <input id="showHud" type="checkbox" />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <span class="toggle-title">Iniciar Automaticamente</span>
+            <span class="toggle-desc">Ativa ao abrir qualquer vídeo no YouTube</span>
+          </div>
+          <input id="autoStart" type="checkbox" />
+          <span class="switch"></span>
+        </label>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>LiSpeak • Dublagem Neural</span>
+      <span>v2.1</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

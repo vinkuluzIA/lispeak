@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade &amp; LGPD — LiSpeak</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="legal-page">
+    <p><a href="index.html" style="color:#f5d061;text-decoration:none;">← Voltar para o LiSpeak</a></p>
+    <h1>Política de Privacidade &amp; Conformidade LGPD — LiSpeak</h1>
+    <p>Última atualização: Dezembro de 2026</p>
+
+    <h2>1. Quais dados a extensão acessa</h2>
+    <p>O LiSpeak atua exclusivamente em abas do YouTube (<code>youtube.com</code>) e somente quando ativado pelo usuário. Para fornecer a dublagem em tempo real, a extensão lê o texto das legendas do vídeo aberto e envia esse texto estritamente para tradução e síntese de voz neural.</p>
+
+    <h2>2. Subprocessadores e APIs Externas Utilizadas</h2>
+    <ul>
+      <li><strong>Google Translate API (<code>translate.googleapis.com</code>):</strong> utilizado apenas para tradução de trechos de legenda quando a faixa nativa do idioma alvo não está disponível.</li>
+      <li><strong>Microsoft Azure AI Speech (via API oficial do LiSpeak):</strong> utilizado para síntese de voz neural em tempo real, sem vínculo com identidade pessoal do espectador.</li>
+      <li><strong>Gateways de Pagamento (Stripe / Lemon Squeezy / Hotmart / Mercado Pago):</strong> processam pagamentos de forma independente; o LiSpeak nunca armazena dados de cartão de crédito.</li>
+    </ul>
+
+    <h2>3. Armazenamento Local, Licenças e Retenção</h2>
+    <ul>
+      <li>Preferências (idioma, voz, velocidade, ducking e glossário) ficam salvas via <code>chrome.storage.sync</code>.</li>
+      <li>Um identificador anônimo aleatório (<code>clientId</code>) + hash criptográfico de IP são usados exclusivamente para controle da cota diária gratuita (20 min/dia), zerados automaticamente a cada 24h UTC.</li>
+      <li>Para assinantes Pro, mantemos apenas o e-mail de cadastro, a chave de licença (`LSPK-...`) e o contador de ativações (até 5 dispositivos) enquanto a assinatura estiver ativa.</li>
+    </ul>
+
+    <h2>4. O que NÃO fazemos</h2>
+    <ul>
+      <li>Não coletamos histórico de navegação fora do YouTube.</li>
+      <li>Não vendemos, alugamos ou compartilhamos dados pessoais com terceiros para fins publicitários.</li>
+      <li>Não injetamos anúncios nem rastreadores comportamentais.</li>
+    </ul>
+
+    <h2>5. Seus Direitos (LGPD — Lei nº 13.709/2018) e Contato</h2>
+    <p>Você pode solicitar acesso, correção ou exclusão definitiva do seu e-mail e dados de licença a qualquer momento enviando uma mensagem para o canal oficial de suporte informado na ficha do LiSpeak na Chrome Web Store (<code>suporte@lispeak.app</code>).</p>
+  </main>
+</body>
+</html>

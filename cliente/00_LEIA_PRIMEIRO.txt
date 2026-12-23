@@ -1,0 +1,25 @@
+============================================================
+       LISPEAK — DUBLADOR NEURAL PREMIUM PARA YOUTUBE
+============================================================
+
+Ola! Seja bem-vindo(a) ao LiSpeak.
+
+Siga esta ordem simples (leva menos de 2 minutos):
+
+1. Abra o arquivo:
+   01_Apresentacao_e_Tutorial_LiSpeak.pdf
+   (Nele voce encontra o passo a passo com fotos de tela)
+
+2. Para instalar no Google Chrome ou Microsoft Edge:
+   - Abra chrome://extensions (ou edge://extensions)
+   - Ative o "Modo do desenvolvedor" no canto superior direito
+   - Clique em "Carregar sem compactacao"
+   - Selecione a pasta "03_Extensao_LiSpeak"
+
+3. Para ativar sua chave LiSpeak Pro ou fazer cadastro:
+   - Abra o arquivo "02_Cadastro_e_Ativacao_LiSpeak.html"
+
+Atalho rapido em qualquer video do YouTube: Alt + D
+
+Bom aproveito!
+============================================================

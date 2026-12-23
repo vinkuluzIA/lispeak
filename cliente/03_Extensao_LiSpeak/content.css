@@ -1,0 +1,243 @@
+/* VoxTube — Estilos integrados ao player do YouTube */
+
+.voxtube-player-btn {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 100%;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  vertical-align: top;
+}
+
+.voxtube-player-btn:hover {
+  opacity: 1;
+}
+
+.voxtube-player-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  transition: fill 0.2s ease, filter 0.2s ease;
+}
+
+.voxtube-player-btn.voxtube-active svg {
+  fill: #f5d061;
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.8));
+}
+
+.voxtube-player-btn .voxtube-dot {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5d061;
+  box-shadow: 0 0 8px #d4af37;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.voxtube-player-btn.voxtube-active .voxtube-dot {
+  opacity: 1;
+  transform: scale(1);
+  animation: voxtube-dot-pulse 2s infinite ease-in-out;
+}
+
+@keyframes voxtube-dot-pulse {
+  0%, 100% { box-shadow: 0 0 6px #d4af37; transform: scale(1); }
+  50% { box-shadow: 0 0 12px #f8dc7a; transform: scale(1.22); }
+}
+
+.voxtube-player-btn.voxtube-loading svg {
+  animation: voxtube-pulse 1s infinite ease-in-out;
+  fill: #f8dc7a;
+}
+
+@keyframes voxtube-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* HUD Flutuante Bilíngue dentro do player */
+#voxtube-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(82%, 760px);
+  min-width: 280px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#voxtube-hud.voxtube-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+  pointer-events: none;
+}
+
+.voxtube-hud-card {
+  pointer-events: auto;
+  width: 100%;
+  background: rgba(9, 9, 11, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 14px;
+  padding: 10px 16px 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color: #fafaf9;
+  text-align: center;
+}
+
+.voxtube-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.voxtube-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #f5d061;
+  letter-spacing: 0.2px;
+}
+
+.voxtube-hud-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.voxtube-hud-wave span {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #d4af37;
+  transition: height 0.15s ease;
+}
+
+.voxtube-hud-card.voxtube-speaking .voxtube-hud-wave span:nth-child(1) {
+  animation: voxtube-bar 0.55s infinite ease-in-out;
+}
+.voxtube-hud-card.voxtube-speaking .voxtube-hud-wave span:nth-child(2) {
+  animation: voxtube-bar 0.45s 0.12s infinite ease-in-out;
+}
+.voxtube-hud-card.voxtube-speaking .voxtube-hud-wave span:nth-child(3) {
+  animation: voxtube-bar 0.6s 0.2s infinite ease-in-out;
+}
+
+@keyframes voxtube-bar {
+  0%, 100% { height: 3px; }
+  50% { height: 11px; }
+}
+
+.voxtube-hud-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voxtube-hud-pill-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4d4d8;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.voxtube-hud-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.voxtube-hud-pill-btn.active {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: rgba(212, 175, 55, 0.6);
+  color: #f8dc7a;
+}
+
+.voxtube-hud-pt {
+  font-size: 17px;
+  line-height: 1.38;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  word-wrap: break-word;
+}
+
+.voxtube-hud-orig {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #a1a1aa;
+  opacity: 0.9;
+  font-style: italic;
+}
+
+/* Toast de aviso rápido */
+#voxtube-toast {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 65;
+  background: rgba(9, 9, 11, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-left: 3px solid #d4af37;
+  color: #fafaf9;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+#voxtube-toast.voxtube-clickable {
+  pointer-events: auto;
+  cursor: pointer;
+  color: #f8dc7a;
+}
+
+#voxtube-toast.voxtube-clickable:hover {
+  border-color: #f5d061;
+  background: rgba(20, 18, 12, 0.98);
+}
+
+#voxtube-toast.voxtube-show {
+  opacity: 1;
+  transform: translateY(0);
+}

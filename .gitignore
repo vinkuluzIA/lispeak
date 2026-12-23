@@ -1,0 +1,15 @@
+# Secrets & local data
+backend/.env
+backend/data/
+*.log
+
+# Build outputs & heavy local media (kept locally on PC, not pushed to GitHub)
+dist/
+Marketing/
+*.mp4
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+{
+  "name": "lispeak-cloud-backend",
+  "version": "2.0.0",
+  "description": "LiSpeak Commercial SaaS API — Official Azure Neural TTS, Quota & License Engine, Stripe/LemonSqueezy/MercadoPago Webhooks",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
